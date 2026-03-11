@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Wrestling Reaction Drill</title>
+
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    background: black;
+}
+
+#container {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+}
+
+.side {
+    width: 50%;
+    height: 100%;
+    transition: background 0.3s;
+}
+
+#left {
+    border-right: 5px solid white;
+}
+
+#right {}
+
+.active {
+    background: lime;
+}
+
+.centerLine {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 6px;
+    height: 100%;
+    background: white;
+    transform: translateX(-50%);
+}
+</style>
+</head>
+
+<body>
+
+<div id="container">
+    <div id="left" class="side"></div>
+    <div id="right" class="side"></div>
+</div>
+
+<div class="centerLine"></div>
+
+<script>
+
+const left = document.getElementById("left");
+const right = document.getElementById("right");
+
+function startFlash() {
+
+    left.classList.remove("active");
+    right.classList.remove("active");
+
+    const side = Math.random() < 0.5 ? "left" : "right";
+
+    if (side === "left") {
+        left.classList.add("active");
+    } else {
+        right.classList.add("active");
+    }
+
+    const flashDuration = 2000 + Math.random() * 2000; // 2–4 sec flash
+    const nextDelay = flashDuration + (Math.random() * 3000); // random wait
+
+    setTimeout(() => {
+        left.classList.remove("active");
+        right.classList.remove("active");
+
+        setTimeout(startFlash, nextDelay);
+    }, flashDuration);
+}
+
+startFlash();
+
+</script>
+
+</body>
+</html>
